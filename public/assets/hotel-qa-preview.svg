@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Hotel booking record review preview</title>
+  <desc id="desc">An illustrative booking review summary showing 36,275 checked rows, 115 follow-up rows, and two rule counts. No booking records are shown.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#122b27"/><stop offset="1" stop-color="#0a1e1c"/></linearGradient>
+    <linearGradient id="wash" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#75d5ae" stop-opacity=".18"/><stop offset="1" stop-color="#75d5ae" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#surface)"/>
+  <circle cx="105" cy="680" r="420" fill="url(#wash)"/>
+  <path d="M0 68H1200M0 650H1200" stroke="#294940" stroke-width="1"/>
+  <path d="M68 0V720M1132 0V720" stroke="#294940" stroke-width="1"/>
+  <text x="110" y="125" fill="#75d5ae" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="5">DATA OPERATIONS / FIELD NOTE 02</text>
+  <text x="110" y="244" fill="#f1f6ee" font-family="Arial,sans-serif" font-size="77" font-weight="700" letter-spacing="-4">Hotel booking</text>
+  <text x="110" y="325" fill="#f1f6ee" font-family="Arial,sans-serif" font-size="77" font-weight="700" letter-spacing="-4">record review.</text>
+  <path d="M110 387H570" stroke="#75d5ae" stroke-width="3"/>
+  <text x="110" y="445" fill="#aac3b7" font-family="Arial,sans-serif" font-size="26">Arrival dates · stay length · follow-up list</text>
+  <text x="110" y="563" fill="#75d5ae" font-family="Arial,sans-serif" font-size="63" font-weight="700" letter-spacing="-2">36,275</text>
+  <text x="353" y="562" fill="#aac3b7" font-family="Arial,sans-serif" font-size="23">rows checked</text>
+  <text x="110" y="611" fill="#aac3b7" font-family="Arial,sans-serif" font-size="19">Aggregate results only. No booking records published.</text>
+
+  <rect x="714" y="171" width="374" height="412" rx="8" fill="#193630" stroke="#3a6152" stroke-width="2"/>
+  <text x="746" y="220" fill="#75d5ae" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">REVIEW QUEUE</text>
+  <text x="746" y="300" fill="#f1f6ee" font-family="Arial,sans-serif" font-size="73" font-weight="700" letter-spacing="-2">115</text>
+  <text x="746" y="333" fill="#aac3b7" font-family="Arial,sans-serif" font-size="18">rows need a closer look</text>
+  <path d="M746 365H1056" stroke="#3a6152"/>
+  <text x="746" y="405" fill="#f1f6ee" font-family="Arial,sans-serif" font-size="21">Invalid dates</text>
+  <text x="1028" y="405" fill="#75d5ae" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="end">37</text>
+  <rect x="746" y="420" width="282" height="7" rx="3" fill="#315045"/>
+  <rect x="746" y="420" width="89" height="7" rx="3" fill="#75d5ae"/>
+  <text x="746" y="475" fill="#f1f6ee" font-family="Arial,sans-serif" font-size="21">Zero-night stays</text>
+  <text x="1028" y="475" fill="#75d5ae" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="end">78</text>
+  <rect x="746" y="490" width="282" height="7" rx="3" fill="#315045"/>
+  <rect x="746" y="490" width="190" height="7" rx="3" fill="#75d5ae"/>
+  <text x="746" y="551" fill="#aac3b7" font-family="Arial,sans-serif" font-size="17">36,160 passed + 115 review = 36,275</text>
+</svg>

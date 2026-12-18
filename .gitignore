@@ -1,21 +1,11 @@
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Editor directories and files
-.idea/
-.vscode/
-*.swp
-*.swo
-
-# Logs
-*.log
-npm-debug.log*
-
-# Dependencies (if you add Node.js later)
 node_modules/
+dist/
+.DS_Store
+*.local
+.impeccable/review/
+
+# Internal notes for AI agents and the design process (kept on this laptop only)
+AGENTS.md
+PRODUCT.md
+DESIGN.md
+.impeccable/
