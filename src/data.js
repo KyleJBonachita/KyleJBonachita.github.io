@@ -112,7 +112,7 @@ export const projects = [
     description: "A centralized Apps Script intake hub for robotics sessions, with validated operator inputs, metadata-driven task selection, and traceable routing to sheet-based trackers.",
     image: "/assets/nvidia-session-hub-preview.webp",
     tech: ["Google Apps Script", "Google Sheets", "Validation"],
-    primary: { label: "Open Hub", href: "https://script.google.com/macros/s/AKfycbwEx_PH6KX1UhEY0V1TRg7QFhZmYx3D5_NzyFDzcVUzSXKKg_cAYiAkDrP5CcIM543BzQ/exec", kind: "live" },
+    primary: { label: "Open Hub", href: "https://script.google.com/macros/s/AKfycbxdm_y1VZHOa-0--XIyxjdVdjc13S0vk3z4Y5_9r9t8gN7H9lHFGByY4Dj2gZxh3wFi/exec", kind: "live" },
     github: "https://github.com/KyleJBonachita/nvidia-session-hub",
   },
   {
