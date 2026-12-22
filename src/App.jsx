@@ -11,7 +11,8 @@ import Certifications from "./components/Certifications";
 import Profiles from "./components/Profiles";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import ResumeModal from "./components/ResumeModal";
+import DocumentModal from "./components/DocumentModal";
+import { site } from "./data";
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -24,22 +25,57 @@ function useReducedMotion() {
   return reduced;
 }
 
+function useCopyProtection() {
+  useEffect(() => {
+    const within = (event, selector) => event.target instanceof Element && event.target.closest(selector);
+    const blockCopy = (event) => { if (!within(event, "input, textarea")) event.preventDefault(); };
+    const blockMenu = (event) => {
+      if (within(event, "input, textarea") || (within(event, "a[href]") && !within(event, "img, canvas"))) return;
+      event.preventDefault();
+    };
+    const blockSaveAndPrint = (event) => {
+      if ((event.ctrlKey || event.metaKey) && ["s", "p"].includes(event.key?.toLowerCase())) event.preventDefault();
+    };
+    const listeners = [["copy", blockCopy], ["cut", blockCopy], ["dragstart", blockCopy], ["contextmenu", blockMenu], ["keydown", blockSaveAndPrint]];
+    listeners.forEach(([type, listener]) => document.addEventListener(type, listener));
+    return () => listeners.forEach(([type, listener]) => document.removeEventListener(type, listener));
+  }, []);
+}
+
+const resumeDoc = {
+  title: "My Resume",
+  accent: "On Paper!",
+  label: "Kyle Josef M. Bonachita’s resume",
+  file: site.resume,
+  download: "Kyle_Bonachita_Resume.pdf",
+};
+
 const hasBooted = () => {
   try { return sessionStorage.getItem("kb-booted") === "1"; } catch { return false; }
 };
 
 export default function App() {
   const reducedMotion = useReducedMotion();
+  useCopyProtection();
   const [booted, setBooted] = useState(() => reducedMotion || hasBooted());
-  const [resumeOpen, setResumeOpen] = useState(false);
+  const [doc, setDoc] = useState(null);
   const progressRef = useRef(null);
 
   const finishBoot = useCallback(() => {
     try { sessionStorage.setItem("kb-booted", "1"); } catch { /* storage unavailable */ }
     setBooted(true);
   }, []);
-  const openResume = useCallback(() => setResumeOpen(true), []);
-  const closeResume = useCallback(() => setResumeOpen(false), []);
+  const openResume = useCallback(() => setDoc(resumeDoc), []);
+  const openCertificate = useCallback((cert) => setDoc({
+    title: "My Certificates",
+    accent: "Signed & Sealed!",
+    caption: `${cert.title} · ${cert.issuer}`,
+    label: `${cert.title} certificate`,
+    file: cert.file,
+    href: cert.url,
+    fit: true,
+  }), []);
+  const closeDoc = useCallback(() => setDoc(null), []);
 
   useEffect(() => {
     let frame = 0;
@@ -81,7 +117,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
-      <ParticleField reducedMotion={reducedMotion} paused={resumeOpen} />
+      <ParticleField reducedMotion={reducedMotion} paused={Boolean(doc)} />
       {!booted && <Preloader onDone={finishBoot} />}
       <Navigation />
       <main id="main">
@@ -90,12 +126,12 @@ export default function App() {
         <Experience reducedMotion={reducedMotion} />
         <Projects />
         <Skills reducedMotion={reducedMotion} />
-        <Certifications onViewResume={openResume} />
+        <Certifications onViewResume={openResume} onViewCertificate={openCertificate} />
         <Profiles />
         <Contact />
       </main>
       <Footer />
-      <ResumeModal open={resumeOpen} onClose={closeResume} />
+      <DocumentModal doc={doc} onClose={closeDoc} />
     </>
   );
 }

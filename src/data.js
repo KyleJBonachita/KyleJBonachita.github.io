@@ -223,6 +223,7 @@ export const certifications = [
     date: "Nov 2026",
     mark: "hcl",
     url: "https://drive.google.com/file/d/1Gj4Ghgjd7SPQoXafjrToQZVMRbNr-pxh/view",
+    file: "/assets/certificates/hcltech-ai-force-sdlc.pdf",
     description: "Completed HCLTech’s training on AI Force, its generative AI platform, and how it supports each stage of the software development life cycle.",
   },
   {
@@ -232,6 +233,7 @@ export const certifications = [
     date: "Oct 2026",
     mark: "nvidia",
     url: "https://drive.google.com/file/d/14Mzs94HZqD75geBoiVEk7s_gr3E60TQQ/view",
+    file: "/assets/certificates/nvidia-infiniband-essentials.pdf",
     description: "Completed NVIDIA’s course on InfiniBand fundamentals, the high-bandwidth, low-latency networking used in AI and high-performance computing data centers.",
   },
   {
@@ -241,6 +243,7 @@ export const certifications = [
     date: "Oct 2026",
     mark: "nvidia",
     url: "https://drive.google.com/file/d/1OIkIKulX_oFwk2jhL8_LGsYaKeZVzmcM/view",
+    file: "/assets/certificates/nvidia-ai-for-all.pdf",
     description: "Completed NVIDIA’s AI course, from the basics of artificial intelligence to practical generative AI use.",
   },
   {
@@ -250,6 +253,7 @@ export const certifications = [
     date: "Oct 2026",
     mark: "googlecloud",
     url: "https://drive.google.com/file/d/18pRJtC6Ov7iMBMzifnWQfEpbRkRah4iA/view",
+    file: "/assets/certificates/google-cloud-gemini-enterprise-agent-development.pdf",
     description: "Google Cloud partner credential for building AI agents with Gemini Enterprise, valid until April 2027.",
   },
   {
@@ -259,6 +263,7 @@ export const certifications = [
     date: "Oct 2026",
     mark: "googlecloud",
     url: "https://drive.google.com/file/d/1l6kaE4_Eoc9otYOdoDl3vdh1PzWEcGTr/view",
+    file: "/assets/certificates/google-cloud-antigravity.pdf",
     description: "Intermediate Google Cloud skill badge in generative AI for building software faster with Antigravity, Google’s agentic development platform.",
   },
   {
@@ -298,15 +303,15 @@ export const certifications = [
 export const professionalNetworks = [
   { id: "linkedin", name: "LinkedIn", action: "Connect", url: "https://ph.linkedin.com/in/kylejosef" },
   { id: "github", name: "GitHub", action: "Commit", url: "https://github.com/KyleJBonachita/" },
-  { id: "jobstreet", name: "JobStreet", action: "Apply", url: "https://www.jobstreet.com.ph" },
+  { id: "jobstreet", name: "JobStreet", action: "Apply", url: "https://ph.jobstreet.com/profiles/kylejosef-bonachita-rzyyhvtzvd" },
   { id: "upwork", name: "Upwork", action: "Hire", url: "https://www.upwork.com/freelancers/~0198d0217fe9fdda79" },
   { id: "email", name: "Email", action: "Message", url: "mailto:kylejosefbonachita@gmail.com" },
 ];
 
 export const personalNetworks = [
   { id: "facebook", name: "Facebook", action: "Follow", url: "https://www.facebook.com/kylebonachita.personal" },
-  { id: "instagram", name: "Instagram", action: "Follow", url: "https://www.instagram.com/kylejbonachita/" },
-  { id: "tiktok", name: "TikTok", action: "Watch", url: "https://www.tiktok.com/@kylejbonachita" },
+  { id: "instagram", name: "Instagram", action: "Follow", url: "https://www.instagram.com/takahashikairu/" },
+  { id: "tiktok", name: "TikTok", action: "Watch", url: "https://www.tiktok.com/@kaibon_ph" },
   { id: "youtube", name: "YouTube", action: "Subscribe", url: "https://www.youtube.com/@kylejosefbonachita" },
 ];
 

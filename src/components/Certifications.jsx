@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink, GraduationCap, Landmark } from "lucide-react";
+import { ArrowRight, GraduationCap, Landmark } from "lucide-react";
 import { SiGooglecloud, SiHcl, SiNvidia } from "react-icons/si";
 import { certifications } from "../data";
 
@@ -21,7 +21,7 @@ function Mark({ type }) {
   return <Icon className="cert-mark-icon" aria-hidden="true" />;
 }
 
-export default function Certifications({ onViewResume }) {
+export default function Certifications({ onViewResume, onViewCertificate }) {
   return (
     <section id="certifications" className="section certifications-section" data-section aria-labelledby="certifications-title">
       <h2 id="certifications-title" className="section-title">Certifications&nbsp;- <span className="accent">Learning Milestones!</span></h2>
@@ -36,17 +36,10 @@ export default function Certifications({ onViewResume }) {
               </div>
               <span className="cert-date">{cert.date}</span>
               <div className="cert-overlay">
-                {cert.url ? (
-                  <a className="cert-overlay-link" href={cert.url} target="_blank" rel="noreferrer" aria-label={`View certificate: ${cert.title}`}>
-                    <span>View Certificate</span>
-                    <ExternalLink aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button type="button" className="cert-overlay-link" onClick={onViewResume}>
-                    <span>View on Resume</span>
-                    <ArrowRight aria-hidden="true" />
-                  </button>
-                )}
+                <button type="button" className="cert-overlay-link" onClick={cert.file ? () => onViewCertificate(cert) : onViewResume}>
+                  <span>{cert.file ? "View Certificate" : "View on Resume"}</span>
+                  <ArrowRight aria-hidden="true" />
+                </button>
               </div>
             </div>
             <div className="cert-info">
