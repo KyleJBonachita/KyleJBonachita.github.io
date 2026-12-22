@@ -8,7 +8,7 @@ export const site = {
   linkedin: "https://ph.linkedin.com/in/kylejosef",
   github: "https://github.com/KyleJBonachita/",
   readme: "https://github.com/KyleJBonachita/",
-  upwork: "https://www.upwork.com/freelancers/~0198d0217fe9fdda79",
+  upwork: "https://www.upwork.com/freelancers/~0198d0217fe9fdda79?mp_source=share",
   resume: "/assets/Kyle_Bonachita_Resume.pdf",
   portrait: "/assets/profile.webp",
   formEndpoint: "https://formsubmit.co/ajax/0268e429dcdb232ec7fc52593950b836",
@@ -304,7 +304,7 @@ export const professionalNetworks = [
   { id: "linkedin", name: "LinkedIn", action: "Connect", url: "https://ph.linkedin.com/in/kylejosef" },
   { id: "github", name: "GitHub", action: "Commit", url: "https://github.com/KyleJBonachita/" },
   { id: "jobstreet", name: "JobStreet", action: "Apply", url: "https://ph.jobstreet.com/profiles/kylejosef-bonachita-rzyyhvtzvd" },
-  { id: "upwork", name: "Upwork", action: "Hire", url: "https://www.upwork.com/freelancers/~0198d0217fe9fdda79" },
+  { id: "upwork", name: "Upwork", action: "Hire", url: "https://www.upwork.com/freelancers/~0198d0217fe9fdda79?mp_source=share" },
   { id: "email", name: "Email", action: "Message", url: "mailto:kylejosefbonachita@gmail.com" },
 ];
 
