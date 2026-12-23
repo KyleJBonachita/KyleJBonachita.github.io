@@ -135,8 +135,8 @@ export const projectCollection = {
   tag: "Internal Tools",
   badge: "NVIDIA × HCLTECH",
   builtAt: "HCLTech Philippines",
-  client: "NVIDIA GR00T Robotics",
-  description: "The internal tools I built for NVIDIA’s robotics data operations: Python desktop apps for the production floor, Apps Script web apps, a Django ticketing server, a support chatbot, and Power Automate workflows. Open the collection to see the problem each one fixed, what it changed, and a demo you can try.",
+  supports: "NVIDIA GR00T robotics production",
+  description: "Tools I built on my own initiative to support NVIDIA GR00T robotics production: Python desktop apps for the production floor, Apps Script web apps, a Django ticketing server, a support chatbot, and Power Automate workflows. Open the collection to see the problem each one fixed, what it changed, and a demo you can try.",
   tech: ["Google Apps Script", "Python", "Django", "Node.js", "Power Automate", "PySide6"],
   preview: ["floor-map", "nvgs-ticketing", "gery-assistant", "session-segregator"],
   directory: `${DEMOS}/`,
@@ -188,7 +188,6 @@ export const nvidiaProjects = [
     why: "I wanted operators to record both instructions in one continuous run and let a tool sort the episodes and write the right descriptions afterwards.",
     impact: "Paired instructions are captured in one recording run, and descriptions are fixed across every episode at once without touching any other metadata.",
     tech: ["Python", "Tkinter", "JSON", "File automation"],
-    credit: "Co-built with Rafael Sarmiento",
     links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/groot-session-description-fixer" }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/GXA27zvzX7Y" }],
   },
   {
@@ -213,7 +212,6 @@ export const nvidiaProjects = [
     why: "I wanted a helper inside our support tools that answers only from approved documents, says where each answer came from, and never makes up steps.",
     impact: "Made approved procedures searchable from the ticketing and download pages, with cited answers and step-by-step guided checks.",
     tech: ["Node.js", "Express", "JavaScript", "REST API", "Docker"],
-    credit: "Co-built with Rafael Sarmiento",
     links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/NVGS-Server/tree/main/Chatbot_Gery_the_Robot_Assistant" }, { kind: "case", label: "Case Study", href: `${VA}/work/gery-assistant.html` }],
   },
   {
@@ -310,7 +308,6 @@ export const nvidiaProjects = [
     why: "I wanted operators to set up any pedal in a minute, with no installs and no trigger codes to type.",
     impact: "Gave every workstation the same no-install pedal setup: detect, press to learn, assign, run.",
     tech: ["Python", "Tkinter", "evdev", "Ubuntu"],
-    credit: "Co-built with Rafael Sarmiento",
     links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/gr00t-foot-pedal-configurator" }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/EH_pt2XcFVA" }],
   },
   {
@@ -371,7 +368,6 @@ export const nvidiaProjects = [
     why: "I wanted production users to connect and recover the VPN with buttons, and installs to work on restricted networks.",
     impact: "VPN connect, status and repair moved from terminal commands to buttons, including installs on machines with restricted internet.",
     tech: ["Python", "PySide6", "Shell", "PowerShell"],
-    credit: "Co-built with Rafael Sarmiento",
     links: [],
   },
   {

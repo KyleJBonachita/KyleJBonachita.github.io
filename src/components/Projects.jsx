@@ -36,11 +36,11 @@ function CollectionCard({ onOpen }) {
         <h3>{collection.title}</h3>
         <dl className="project-origin">
           <div><dt><Building2 aria-hidden="true" />Built at</dt><dd>{collection.builtAt}</dd></div>
-          <div><dt><Handshake aria-hidden="true" />Client</dt><dd>{collection.client}</dd></div>
+          <div><dt><Handshake aria-hidden="true" />Supports</dt><dd>{collection.supports}</dd></div>
         </dl>
         <p>{collection.description}</p>
         <ul className="collection-stats" aria-label="Collection summary">
-          <li><strong>{total}</strong><span>internal tools</span></li>
+          <li><strong>{total}</strong><span>self-initiated tools</span></li>
           <li><strong>{total}</strong><span>live demos</span></li>
           <li><strong>{platformCount}</strong><span>platforms</span></li>
         </ul>

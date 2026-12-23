@@ -1453,6 +1453,14 @@ html.js .reveal-card.is-visible > :nth-child(3) { transition-delay: 0.6s; }
   font-size: clamp(1.5rem, 2.4vw, 1.9rem);
 }
 
+.collection-body .project-origin dt {
+  width: 96px;
+}
+
+.collection-body .project-origin dt svg {
+  flex: none;
+}
+
 .collection-body > p {
   font-size: 0.98rem;
   line-height: 1.65;

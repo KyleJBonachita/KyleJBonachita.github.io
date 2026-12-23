@@ -82,7 +82,7 @@ export default function ProjectCollectionModal({ open, onClose }) {
             <button type="button" className="close-modal" onClick={onClose} aria-label="Close"><X aria-hidden="true" /></button>
             <h2 id="collection-title">{projectCollection.title}&nbsp;- <span className="accent">Built on the Job!</span></h2>
             <p className="doc-caption collection-caption">
-              {nvidiaProjects.length} internal tools I built at {projectCollection.builtAt} for {projectCollection.client} operations. Each demo opens in a new tab and runs in your browser with sample data.
+              {nvidiaProjects.length} tools I built on my own initiative at {projectCollection.builtAt} to support {projectCollection.supports}. Each demo opens in a new tab and runs in your browser with sample data.
             </p>
             <div className="collection-filters" role="group" aria-label="Filter projects by area">
               {nvidiaProjectAreas.map((item) => (
