@@ -1089,7 +1089,8 @@ html.js .reveal-card.is-visible > :nth-child(3) { transition-delay: 0.6s; }
   gap: 10px;
 }
 
-.project-card .project-tag {
+.project-card .project-tag,
+.collection-item .project-tag {
   display: inline-flex;
   align-items: center;
   min-width: 0;
@@ -1391,6 +1392,360 @@ html.js .reveal-card.is-visible > :nth-child(3) { transition-delay: 0.6s; }
 
 .project-btn:hover svg {
   transform: rotate(-15deg) scale(1.15);
+}
+
+.project-btn.is-primary {
+  color: #04130a;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.project-btn.is-primary:hover {
+  color: #04130a;
+  background: var(--accent-soft);
+}
+
+/* NVIDIA × HCLTech collection card */
+.project-card.collection-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(700px circle at 0% 0%, rgba(118, 185, 0, 0.1), transparent 55%),
+    radial-gradient(600px circle at 100% 100%, rgba(29, 111, 242, 0.08), transparent 55%),
+    var(--surface);
+  border-color: rgba(34, 197, 94, 0.32);
+}
+
+.collection-mockup {
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collection-mosaic {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  background: #050605;
+}
+
+.collection-mosaic img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.collection-card:hover .collection-mosaic img {
+  transform: scale(1.03);
+}
+
+.project-card .collection-body h3 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+}
+
+.collection-body > p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.collection-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 4px;
+}
+
+.collection-stats li {
+  flex: 1 1 0;
+  min-width: 110px;
+  padding: 10px 14px;
+  background: rgba(34, 197, 94, 0.06);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 12px;
+}
+
+.collection-stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.collection-stats span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* NVIDIA × HCLTech collection pop-up */
+.collection-modal {
+  width: min(1240px, 94vw);
+}
+
+.collection-modal .collection-content {
+  gap: 0;
+  padding-top: 0;
+}
+
+.collection-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 80px);
+  margin: 0 -40px 22px;
+  padding: 26px 40px 16px;
+  background: rgba(14, 17, 15, 0.97);
+  border-bottom: 1px solid rgba(34, 197, 94, 0.18);
+}
+
+.collection-head .doc-caption {
+  max-width: 760px;
+  margin-top: 0;
+}
+
+.collection-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.collection-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.collection-filter span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.collection-filter:hover {
+  color: #fff;
+  border-color: rgba(34, 197, 94, 0.55);
+}
+
+.collection-filter[aria-pressed="true"],
+.collection-filter[aria-pressed="true"] span {
+  color: #04130a;
+}
+
+.collection-filter[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.collection-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 14px 16px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.collection-item:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 18px rgba(34, 197, 94, 0.1);
+  transform: translateY(-3px);
+}
+
+.collection-shot {
+  position: relative;
+  display: block;
+  margin-bottom: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #0c0f0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.collection-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.collection-item:hover .collection-shot img,
+.collection-shot:focus-visible img {
+  transform: scale(1.04);
+}
+
+.collection-item:hover .mockup-overlay,
+.collection-shot:focus-visible .mockup-overlay {
+  opacity: 1;
+}
+
+.collection-item:hover .mockup-overlay-link,
+.collection-shot:focus-visible .mockup-overlay-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collection-item h3 {
+  margin: 10px 0 2px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.35);
+}
+
+.collection-type {
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.collection-story {
+  display: grid;
+  gap: 8px;
+}
+
+.collection-story div {
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--story);
+  border-radius: 9px;
+}
+
+.collection-story dt {
+  margin-bottom: 2px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--story);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.collection-story dd {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.collection-story .is-issue { --story: #f87171; }
+.collection-story .is-why { --story: #fbbf24; }
+.collection-story .is-impact { --story: var(--accent-soft); }
+
+.collection-item .project-tech-stack {
+  gap: 6px;
+  margin: 12px 0 2px;
+}
+
+.collection-item .tech-chip {
+  padding: 3px 8px;
+  font-size: 0.7rem;
+}
+
+.collection-item .project-links {
+  padding-top: 14px;
+}
+
+.collection-item .project-btn {
+  min-height: 38px;
+  gap: 6px;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+}
+
+.collection-note {
+  max-width: 760px;
+  margin: 22px 0 18px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .project-card.collection-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collection-card .project-links {
+    flex-wrap: wrap;
+  }
+
+  .collection-card .project-links .is-primary {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .collection-head {
+    gap: 10px;
+    width: calc(100% + 32px);
+    margin: 0 -16px 16px;
+    padding: 18px 16px 12px;
+  }
+
+  .collection-head .doc-caption {
+    display: none;
+  }
+
+  .collection-filters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .collection-filter {
+    flex: none;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Skills */

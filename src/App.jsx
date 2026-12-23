@@ -12,7 +12,10 @@ import Profiles from "./components/Profiles";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import DocumentModal from "./components/DocumentModal";
+import ProjectCollectionModal from "./components/ProjectCollectionModal";
 import { site } from "./data";
+
+const COLLECTION_HASH = "#nvidia-projects";
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -59,6 +62,7 @@ export default function App() {
   useCopyProtection();
   const [booted, setBooted] = useState(() => reducedMotion || hasBooted());
   const [doc, setDoc] = useState(null);
+  const [collectionOpen, setCollectionOpen] = useState(false);
   const progressRef = useRef(null);
 
   const finishBoot = useCallback(() => {
@@ -76,6 +80,18 @@ export default function App() {
     fit: true,
   }), []);
   const closeDoc = useCallback(() => setDoc(null), []);
+  const openCollection = useCallback(() => setCollectionOpen(true), []);
+  const closeCollection = useCallback(() => {
+    setCollectionOpen(false);
+    if (window.location.hash === COLLECTION_HASH) window.history.replaceState(null, "", "#projects");
+  }, []);
+
+  useEffect(() => {
+    if (booted && window.location.hash === COLLECTION_HASH) {
+      document.getElementById("projects")?.scrollIntoView();
+      setCollectionOpen(true);
+    }
+  }, [booted]);
 
   useEffect(() => {
     let frame = 0;
@@ -117,14 +133,14 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
-      <ParticleField reducedMotion={reducedMotion} paused={Boolean(doc)} />
+      <ParticleField reducedMotion={reducedMotion} paused={Boolean(doc) || collectionOpen} />
       {!booted && <Preloader onDone={finishBoot} />}
       <Navigation />
       <main id="main">
         <Hero ready={booted} reducedMotion={reducedMotion} onResume={openResume} />
         <About />
         <Experience reducedMotion={reducedMotion} />
-        <Projects />
+        <Projects onOpenCollection={openCollection} />
         <Skills reducedMotion={reducedMotion} />
         <Certifications onViewResume={openResume} onViewCertificate={openCertificate} />
         <Profiles />
@@ -132,6 +148,7 @@ export default function App() {
       </main>
       <Footer />
       <DocumentModal doc={doc} onClose={closeDoc} />
+      <ProjectCollectionModal open={collectionOpen} onClose={closeCollection} />
     </>
   );
 }
