@@ -88,6 +88,8 @@ export const experience = [
   },
 ];
 
+const LIVE_DEMO = "https://kylejbonachita.github.io/portfolio-projects-repository/demos";
+
 export const projects = [
   {
     id: "appscripter",
@@ -109,10 +111,23 @@ export const projects = [
     builtAt: "Independent project",
     client: "Public reservations dataset",
     description: "A Python data-quality check of 36,275 hotel reservations that flags invalid arrival dates and zero-night stays, narrowing review to 115 records in an interactive queue.",
-    image: "/assets/hotel-qa-preview.webp",
+    image: "/assets/hotel-booking-review-demo.webp",
     tech: ["Python", "CSV", "Data QA", "Review Queue"],
-    primary: { label: "Try Demo", href: `${VA}/lab/hotel-qa.html#demo`, kind: "live" },
+    primary: { label: "Try Demo", href: `${LIVE_DEMO}/hotel-booking-review/`, kind: "live" },
     github: "https://github.com/KyleJBonachita/kylebonachita-va-portfolio/blob/main/scripts/hotel_qa.py",
+  },
+  {
+    id: "sales-qa",
+    title: "Sales & Inventory Record Review",
+    tag: "Data Operations",
+    badge: "DATASET",
+    builtAt: "Independent project",
+    client: "Public e-commerce dataset",
+    description: "A Python reconciliation of 128,975 order lines against a 9,271-row inventory list that isolates the rows needing attention without deleting a single valid sale.",
+    image: "/assets/sales-inventory-review-demo.webp",
+    tech: ["Python", "CSV", "Data QA", "Reconciliation"],
+    primary: { label: "Try Demo", href: `${LIVE_DEMO}/sales-inventory-review/`, kind: "live" },
+    github: "https://github.com/KyleJBonachita/kylebonachita-va-portfolio/blob/main/scripts/ecommerce_qa.py",
   },
   {
     id: "ocsvm",
@@ -120,11 +135,25 @@ export const projects = [
     tag: "Machine Learning",
     badge: "NORSU",
     builtAt: "Negros Oriental State University",
-    client: "Academic research · 2024",
-    description: "An academic machine-learning study that tunes a One-Class SVM with grid search to surface unusual credit card transactions for human review.",
-    image: "/assets/ocsvm-anomaly-preview.webp",
-    tech: ["Python", "Scikit-learn", "Pandas", "Grid Search"],
-    primary: { label: "Case Study", href: `${VA}/work/ocsvm-anomaly.html`, kind: "case" },
+    client: "Undergraduate thesis · 2024",
+    description: "My thesis, Optimized OC-SVM Using Grid Search for Enhanced Credit Card Anomaly Detection, rebuilt as a live simulation: a One-Class SVM trains in your browser, grid search tunes it, and analysts review its alerts.",
+    image: "/assets/credit-card-anomaly-demo.webp",
+    tech: ["Python", "Scikit-learn", "One-Class SVM", "Grid Search"],
+    primary: { label: "Try Demo", href: `${LIVE_DEMO}/credit-card-anomaly/`, kind: "live" },
+    secondary: { label: "Case Study", href: `${VA}/work/ocsvm-anomaly.html`, kind: "case" },
+  },
+  {
+    id: "rfid-attendance",
+    title: "RFID Attendance Management System",
+    tag: "School System",
+    badge: "SSC",
+    builtAt: "Siquijor State College",
+    client: "High school thesis",
+    description: "My high school thesis: students tap RFID ID cards and every time-in and time-out is recorded centrally. The files were lost, so I rebuilt it as a live demo with a gate kiosk, dashboards, guardian texts and reports.",
+    image: "/assets/rfid-attendance-demo.webp",
+    tech: ["RFID", "Arduino", "Database", "JavaScript"],
+    primary: { label: "Try Demo", href: `${LIVE_DEMO}/rfid-attendance/`, kind: "live" },
+    secondary: { label: "Case Study", href: `${VA}/work/rfid-attendance.html`, kind: "case" },
   },
 ];
 

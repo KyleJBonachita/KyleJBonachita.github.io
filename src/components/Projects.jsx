@@ -80,6 +80,7 @@ export default function Projects({ onOpenCollection }) {
         <CollectionCard onOpen={onOpenCollection} />
         {projects.map((project, index) => {
           const PrimaryIcon = primaryIcons[project.primary.kind];
+          const SecondaryIcon = project.secondary ? primaryIcons[project.secondary.kind] : null;
           const url = project.primary.href.replace(/^https?:\/\//, "");
           return (
             <article key={project.id} className="project-card reveal" style={{ "--i": index % 3 }}>
@@ -110,6 +111,7 @@ export default function Projects({ onOpenCollection }) {
               </ul>
               <div className="project-links">
                 <a className="project-btn" href={project.primary.href} target="_blank" rel="noreferrer"><PrimaryIcon aria-hidden="true" />{project.primary.label}</a>
+                {project.secondary && <a className="project-btn" href={project.secondary.href} target="_blank" rel="noreferrer"><SecondaryIcon aria-hidden="true" />{project.secondary.label}</a>}
                 {project.github && <a className="project-btn" href={project.github} target="_blank" rel="noreferrer"><SiGithub aria-hidden="true" />GitHub</a>}
               </div>
             </article>
