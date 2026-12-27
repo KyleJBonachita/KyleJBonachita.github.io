@@ -534,6 +534,14 @@ main,
   color: rgba(255, 255, 255, 0.6);
 }
 
+.hero-name-main {
+  font-size: 1.22em;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.4px;
+  text-shadow: 0 0 26px rgba(34, 197, 94, 0.35);
+}
+
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;

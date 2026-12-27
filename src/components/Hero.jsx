@@ -68,7 +68,7 @@ export default function Hero({ ready, reducedMotion, onResume }) {
           <TypedRole active={ready && inView} reducedMotion={reducedMotion} />
         </h1>
         <p className="hero-name">
-          <span>Kyle Josef Bonachita</span>
+          <span className="hero-name-main">Kyle Josef Bonachita</span>
           <span className="hero-divider" aria-hidden="true">|</span>
           <span>Computer Science Graduate</span>
         </p>
