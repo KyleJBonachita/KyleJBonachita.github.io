@@ -135,7 +135,7 @@ export const projects = [
     tag: "Machine Learning",
     badge: "NORSU",
     builtAt: "Negros Oriental State University",
-    client: "Undergraduate thesis · 2024",
+    client: "BS Computer Science thesis · 2024",
     description: "My thesis, Optimized OC-SVM Using Grid Search for Enhanced Credit Card Anomaly Detection, as a notebook you can re-run: the same method, a One-Class SVM tuned with grid search, on sample transactions.",
     image: "/assets/credit-card-anomaly-demo.webp",
     tech: ["Python", "Scikit-learn", "One-Class SVM", "Grid Search"],
@@ -217,7 +217,7 @@ export const nvidiaProjects = [
     why: "I wanted operators to record both instructions in one continuous run and let a tool sort the episodes and write the right descriptions afterwards.",
     impact: "Paired instructions are captured in one recording run, and descriptions are fixed across every episode at once without touching any other metadata.",
     tech: ["Python", "Tkinter", "JSON", "File automation"],
-    links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/groot-session-description-fixer" }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/GXA27zvzX7Y" }],
+    links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/groot-session-description-fixer" }, { kind: "case", label: "Case Study", href: `${VA}/work/session-segregator.html` }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/GXA27zvzX7Y" }],
   },
   {
     id: "session-hub",
@@ -229,7 +229,7 @@ export const nvidiaProjects = [
     why: "I wanted operators to submit once and have all three trackers receive identical, validated values.",
     impact: "Cut three submissions per session down to one and kept the three trackers consistent with each other.",
     tech: ["Google Apps Script", "Google Sheets", "HTML/CSS/JS"],
-    links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/nvidia-session-hub" }, { kind: "live", label: "Open Hub", href: "https://script.google.com/macros/s/AKfycbxdm_y1VZHOa-0--XIyxjdVdjc13S0vk3z4Y5_9r9t8gN7H9lHFGByY4Dj2gZxh3wFi/exec" }],
+    links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/nvidia-session-hub" }, { kind: "case", label: "Case Study", href: `${VA}/work/session-hub.html` }, { kind: "live", label: "Open Hub", href: "https://script.google.com/macros/s/AKfycbxdm_y1VZHOa-0--XIyxjdVdjc13S0vk3z4Y5_9r9t8gN7H9lHFGByY4Dj2gZxh3wFi/exec" }],
   },
   {
     id: "gery-assistant",
@@ -265,7 +265,7 @@ export const nvidiaProjects = [
     why: "I wanted a proper front end on top of the sheet, so registering, finding and reporting equipment would be fast and consistent.",
     impact: "Replaced free-typing in a big sheet with guided registration, live queues for what needs action, and copy-ready management summaries.",
     tech: ["Google Apps Script", "Google Sheets", "JavaScript", "Charts"],
-    links: [],
+    links: [{ kind: "case", label: "Case Study", href: `${VA}/work/asset-portal.html` }],
   },
   {
     id: "accountability-form",
@@ -337,7 +337,7 @@ export const nvidiaProjects = [
     why: "I wanted operators to set up any pedal in a minute, with no installs and no trigger codes to type.",
     impact: "Gave every workstation the same no-install pedal setup: detect, press to learn, assign, run.",
     tech: ["Python", "Tkinter", "evdev", "Ubuntu"],
-    links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/gr00t-foot-pedal-configurator" }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/EH_pt2XcFVA" }],
+    links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/gr00t-foot-pedal-configurator" }, { kind: "case", label: "Case Study", href: `${VA}/work/foot-pedal-configurator.html` }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/EH_pt2XcFVA" }],
   },
   {
     id: "robotics-hub",

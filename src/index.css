@@ -1699,16 +1699,82 @@ html.js .reveal-card.is-visible > :nth-child(3) { transition-delay: 0.6s; }
   font-size: 0.7rem;
 }
 
-.collection-item .project-links {
+.collection-item .collection-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
   gap: 8px;
-  padding-top: 18px;
+  margin-top: auto;
+  padding-top: 16px;
 }
 
-.collection-item .project-links .is-primary,
-.collection-item .project-links > :nth-child(2):last-child {
-  grid-column: 1 / -1;
+.collection-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+}
+
+.collection-extra a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+
+.collection-extra a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.collection-extra svg {
+  width: 14px;
+  height: 14px;
+}
+
+.collection-extra .collection-extra-ext {
+  width: 12px;
+  height: 12px;
+  opacity: 0.7;
+}
+
+.collection-item .project-btn.is-icon {
+  position: relative;
+  padding: 0;
+}
+
+.collection-item .project-btn.is-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.collection-item .project-btn.is-disabled {
+  color: rgba(229, 231, 235, 0.38);
+  cursor: not-allowed;
+  background: rgba(255, 255, 255, 0.02);
+  border-style: dashed;
+}
+
+.collection-item .project-btn.is-disabled:hover {
+  color: rgba(229, 231, 235, 0.38);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  transform: none;
+}
+
+.collection-item .project-btn.is-disabled:hover svg {
+  transform: none;
+}
+
+.collection-item .project-btn.is-disabled .lock {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 11px;
+  height: 11px;
+  color: #fbbf24;
 }
 
 .collection-item .project-btn {

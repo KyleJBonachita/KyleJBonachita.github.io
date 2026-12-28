@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Eye, FileText, Play, X } from "lucide-react";
+import { ExternalLink, Eye, FileText, Lock, Play, X } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { nvidiaProjectAreas, nvidiaProjects, projectCollection } from "../data";
 
-const linkIcons = { github: SiGithub, video: Play, case: FileText, live: Eye };
+const extraLabels = { video: "Watch the video", live: "Open the live hub" };
+const extraIcons = { video: Play, live: Eye };
 const areaLabels = Object.fromEntries(nvidiaProjectAreas.map((area) => [area.id, area.label]));
 const areaCounts = Object.fromEntries(nvidiaProjectAreas.map((area) => [
   area.id,
@@ -12,6 +13,9 @@ const areaCounts = Object.fromEntries(nvidiaProjectAreas.map((area) => [
 
 function CollectionItem({ project }) {
   const demo = `${projectCollection.demos}/${project.id}/`;
+  const github = project.links.find((link) => link.kind === "github");
+  const caseStudy = project.links.find((link) => link.kind === "case")?.href || `${projectCollection.directory}#details-${project.id}`;
+  const extras = project.links.filter((link) => link.kind === "video" || link.kind === "live");
   return (
     <article className="collection-item">
       <a className="collection-shot" href={demo} target="_blank" rel="noreferrer" aria-label={`Try the ${project.title} demo`}>
@@ -34,12 +38,22 @@ function CollectionItem({ project }) {
       <ul className="project-tech-stack" aria-label={`${project.title} technologies`}>
         {project.tech.map((tech) => <li key={tech} className="tech-chip">{tech}</li>)}
       </ul>
-      <div className="project-links">
+      {extras.length > 0 && (
+        <p className="collection-extra">
+          {extras.map((link) => {
+            const Icon = extraIcons[link.kind];
+            return <a key={link.href} href={link.href} target="_blank" rel="noreferrer"><Icon aria-hidden="true" />{extraLabels[link.kind] || link.label}<ExternalLink className="collection-extra-ext" aria-hidden="true" /></a>;
+          })}
+        </p>
+      )}
+      <div className="project-links collection-links">
         <a className="project-btn is-primary" href={demo} target="_blank" rel="noreferrer"><Play aria-hidden="true" />Try Demo</a>
-        {project.links.map((link) => {
-          const Icon = linkIcons[link.kind];
-          return <a key={link.href} className="project-btn" href={link.href} target="_blank" rel="noreferrer"><Icon aria-hidden="true" />{link.label}</a>;
-        })}
+        <a className="project-btn" href={caseStudy} target="_blank" rel="noreferrer"><FileText aria-hidden="true" />Case Study</a>
+        {github ? (
+          <a className="project-btn is-icon" href={github.href} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`} title="View the code on GitHub"><SiGithub aria-hidden="true" /></a>
+        ) : (
+          <span className="project-btn is-icon is-disabled" role="img" aria-label="Private repository: the code isn't public" title="Private repository: the code isn't public"><SiGithub aria-hidden="true" /><Lock className="lock" aria-hidden="true" /></span>
+        )}
       </div>
     </article>
   );
