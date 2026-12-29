@@ -159,6 +159,9 @@ export const projects = [
 
 const DEMOS = "https://kylejbonachita.github.io/portfolio-projects-repository";
 
+// Real screenshots of the production tools, hosted on Cloudinary. Only shots without names, IDs or internal data are listed.
+const SHOT = (id) => `https://res.cloudinary.com/dhltqqmya/image/upload/c_limit,w_1600/q_auto/f_auto/${id}.png`;
+
 export const projectCollection = {
   title: "NVIDIA × HCLTech Projects",
   tag: "Internal Tools",
@@ -218,6 +221,7 @@ export const nvidiaProjects = [
     impact: "Paired instructions are captured in one recording run, and descriptions are fixed across every episode at once without touching any other metadata.",
     tech: ["Python", "Tkinter", "JSON", "File automation"],
     links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/groot-session-description-fixer" }, { kind: "case", label: "Case Study", href: `${VA}/work/session-segregator.html` }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/GXA27zvzX7Y" }],
+    shots: [SHOT("10-groot-session-fixer-tool-1_wnyce8"), SHOT("10-groot-session-fixer-tool-2_uipdaa"), SHOT("10-groot-session-fixer-tool-4-1_bfd4cm"), SHOT("10-groot-session-fixer-tool-4-2_tu5uoa"), SHOT("11-singlefile-description-fixer-tool-1_friqyf"), SHOT("26-session-description-fixer-webapp-4_wuhycx"), SHOT("26-session-description-fixer-webapp-5_ainrlh")],
   },
   {
     id: "session-hub",
@@ -338,6 +342,7 @@ export const nvidiaProjects = [
     impact: "Gave every workstation the same no-install pedal setup: detect, press to learn, assign, run.",
     tech: ["Python", "Tkinter", "evdev", "Ubuntu"],
     links: [{ kind: "github", label: "GitHub", href: "https://github.com/KyleJBonachita/gr00t-foot-pedal-configurator" }, { kind: "case", label: "Case Study", href: `${VA}/work/foot-pedal-configurator.html` }, { kind: "video", label: "Watch Demo", href: "https://youtu.be/EH_pt2XcFVA" }],
+    shots: [SHOT("18-footpedal-configurator-tool-1_ommd9r"), SHOT("18-footpedal-configurator-tool-1-1_gxwi0n"), SHOT("18-footpedal-configurator-tool-1-2_b4d7q5"), SHOT("18-footpedal-configurator-tool-1-3_zfzurf"), SHOT("18-footpedal-configurator-tool-1-4_pvkvzw"), SHOT("18-footpedal-configurator-tool-1-5_t1v50f"), SHOT("18-footpedal-configurator-tool-1-6_flstdp"), SHOT("18-footpedal-configurator-tool-2_tc7qo1")],
   },
   {
     id: "robotics-hub",
@@ -422,6 +427,7 @@ export const nvidiaProjects = [
     impact: "Every appraisal starts from the same structured prompt, so drafts are faster and consistent.",
     tech: ["Google Apps Script", "HTML/CSS/JS"],
     links: [],
+    shots: [SHOT("25-performance-appraisal-maker-webapp-1_i636xl"), SHOT("25-performance-appraisal-maker-webapp-2_k35cpy"), SHOT("25-performance-appraisal-maker-webapp-3_p8t02m"), SHOT("25-performance-appraisal-maker-webapp-4_xox3qf")],
   },
 ];
 
